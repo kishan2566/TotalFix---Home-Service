@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Total Fix | Professional Home Services</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="top-bar">
+            <p>Free Service Checkup on First Booking! | Call Us: (999) 123-4567</p>
+        </div>
+        <div class="main-header">
+            <div class="logo">Total<span>Fix</span></div>
+            <div class="header-search">
+                <input type="text" id="navSearchInput" placeholder="Search for services...">
+                <button onclick="navSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-actions">
+                <div class="auth-buttons">
+                    <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+                    <button class="btn-signup" onclick="window.location.href='signup.html'">Sign Up</button>
+                </div>
+            </div>
+        </div>
+        <div class="nav-menu-bar">
+            <div class="nav-menu-container">
+                <ul class="nav-links">
+                    <li><a href="index.html" style="color: var(--accent-color);">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="services.html">Services <i class="fas fa-chevron-down" style="font-size: 0.8em; margin-left: 4px;"></i></a>
+                        <div class="dropdown-content">
+                            <a href="services.html?q=Plumbing">Plumbing</a>
+                            <a href="services.html?q=Electrical">Electrical</a>
+                            <a href="services.html?q=Painting">Painting</a>
+                            <a href="services.html?q=Carpentry">Carpentry</a>
+                            <a href="services.html?q=Cleaning">Cleaning</a>
+                            <a href="services.html?q=HVAC">HVAC</a>
+                        </div>
+                    </li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Expert Home Services<br>at Your Doorstep</h1>
+            <p>From plumbing leaks to electrical tweaks, Total Fix is your trusted partner for all home repairs.</p>
+           
+            <a href="services.html" class="cta-button">Book a Service</a>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="section-title"><h2>Our Services</h2><div class="line"></div></div>
+        <div class="services-grid">
+            <div class="service-card"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=500&q=80" alt="plumbing"><h3>Plumbing</h3><p>Leak detection and pipe repair.</p></div>
+            <div class="service-card"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=500&q=80" alt="electical"><h3>Electrical</h3><p>Wiring and switchboard upgrades.</p></div>
+            <div class="service-card"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=500&q=80" alt="painting"><h3>Painting</h3><p>Interior and exterior painting.</p></div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="services.html" class="cta-button">See all Services</a>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" style="background-color: var(--white);">
+        <div class="section-title"><h2>How It Works</h2><div class="line"></div></div>
+        <div class="steps-grid">
+            <div class="step-card animate-on-scroll">
+                <div class="step-number">1</div>
+                <h3>Book Online</h3>
+                <p>Select your service and preferred time slot in just a few clicks.</p>
+            </div>
+            <div class="step-card animate-on-scroll">
+                <div class="step-number">2</div>
+                <h3>We Arrive</h3>
+                <p>Our expert technician arrives at your doorstep fully equipped.</p>
+            </div>
+            <div class="step-card animate-on-scroll">
+                <div class="step-number">3</div>
+                <h3>Problem Solved</h3>
+                <p>We fix the issue efficiently with a 100% satisfaction guarantee.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION STRIP -->
+    <section style="background: var(--primary-color); color: white; text-align: center; padding: 4rem 2rem;">
+        <h2 style="margin-bottom: 1rem; font-size: 2.5rem;">Ready to Fix Your Home?</h2>
+        <p style="margin-bottom: 2rem; opacity: 0.9; font-size: 1.1rem;">Join thousands of satisfied customers who trust Total Fix.</p>
+        <a href="signup.html" class="cta-button" style="background: white; color: var(--accent-color);">Get Started Now</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem; color: white;">Total<span>Fix</span></div>
+                <p>Your trusted partner for all home repairs and maintenance needs. Professional, reliable, and affordable.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="services.html?q=Plumbing">Plumbing</a></li>
+                    <li><a href="services.html?q=Electrical">Electrical</a></li>
+                    <li><a href="services.html?q=Painting">Painting</a></li>
+                    <li><a href="services.html?q=Cleaning">Cleaning</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt" style="margin-right:10px; color:var(--accent-color)"></i> 123 Nest Complex, Rajkot</li>
+                    <li><i class="fas fa-phone" style="margin-right:10px; color:var(--accent-color)"></i> (999) 123-4567</li>
+                    <li><i class="fas fa-envelope" style="margin-right:10px; color:var(--accent-color)"></i> support@totalfix.com</li>
+                </ul>
+                <h4 style="margin-top: 1.5rem;">Newsletter</h4>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to newsletter!');">
+                    <input type="email" placeholder="Your Email">
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Total Fix Home Services. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Nav Search Functionality
+        function navSearch() {
+            const query = document.getElementById('navSearchInput').value;
+            if(query) {
+                window.location.href = `services.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+        document.getElementById('navSearchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') navSearch();
+        });
+
+        // Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.hero-content, .section-title, .service-card, .cta-button, .step-card, .footer-col').forEach(el => {
+            el.classList.add('animate-on-scroll');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

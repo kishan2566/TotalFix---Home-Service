@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Total Fix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="inner-page">
+    <header>
+        <div class="top-bar">
+            <p>Free Service Checkup on First Booking! | Call Us: (999) 123-4567</p>
+        </div>
+        <div class="main-header">
+            <div class="logo">Total<span>Fix</span></div>
+            <div class="header-search">
+                <input type="text" id="navSearchInput" placeholder="Search for services...">
+                <button onclick="navSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-actions">
+                <div class="auth-buttons">
+                    <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+                    <button class="btn-signup" onclick="window.location.href='signup.html'">Sign Up</button>
+                </div>
+            </div>
+        </div>
+        <div class="nav-menu-bar">
+            <div class="nav-menu-container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="services.html">Services <i class="fas fa-chevron-down" style="font-size: 0.8em; margin-left: 4px;"></i></a>
+                        <div class="dropdown-content">
+                            <a href="services.html?q=Plumbing">Plumbing</a>
+                            <a href="services.html?q=Electrical">Electrical</a>
+                            <a href="services.html?q=Painting">Painting</a>
+                            <a href="services.html?q=Carpentry">Carpentry</a>
+                            <a href="services.html?q=Cleaning">Cleaning</a>
+                            <a href="services.html?q=HVAC">HVAC</a>
+                        </div>
+                    </li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html" style="color: var(--accent-color);">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <section id="contact">
+        <div class="section-title"><h2>Contact Us</h2><div class="line"></div></div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <p>123 Nest Complex, Rajkot</p>
+                <p>(999) 123-4567</p>
+                <br>
+                <p>We are available 24/7 for emergency repairs.</p>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <input type="text" placeholder="Your Name">
+                <input type="email" placeholder="Your Email">
+                <textarea rows="5" placeholder="Message"></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem; color: white;">Total<span>Fix</span></div>
+                <p>Your trusted partner for all home repairs and maintenance needs. Professional, reliable, and affordable.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="services.html?q=Plumbing">Plumbing</a></li>
+                    <li><a href="services.html?q=Electrical">Electrical</a></li>
+                    <li><a href="services.html?q=Painting">Painting</a></li>
+                    <li><a href="services.html?q=Cleaning">Cleaning</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+               <ul>
+                    <li><i class="fas fa-map-marker-alt" style="margin-right:10px; color:var(--accent-color)"></i> 123 Nest Complex, Rajkot</li>
+                    <li><i class="fas fa-phone" style="margin-right:10px; color:var(--accent-color)"></i> (999) 123-4567</li>
+                    <li><i class="fas fa-envelope" style="margin-right:10px; color:var(--accent-color)"></i> support@totalfix.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Total Fix Home Services. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Contact Form Logic
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Message sent successfully! We will contact you shortly.');
+            this.reset();
+        });
+
+        // Nav Search Functionality
+        function navSearch() {
+            const query = document.getElementById('navSearchInput').value;
+            if(query) {
+                window.location.href = `services.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+        document.getElementById('navSearchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') navSearch();
+        });
+
+        // Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section-title, .contact-container, .footer-col').forEach(el => {
+            el.classList.add('animate-on-scroll');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews | Total Fix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .reviews-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .review-form-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .star-rating input { display: none; }
+        .star-rating label {
+            font-size: 1.5rem;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #fbbf24; /* Gold/Yellow */
+        }
+        
+        .reviews-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+        .review-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--accent-color);
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .reviewer-name { font-weight: bold; color: var(--primary-color); }
+        .review-service { font-size: 0.85rem; color: var(--text-light); background: #f1f5f9; padding: 2px 8px; border-radius: 4px; }
+        .review-stars { color: #fbbf24; font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .review-text { color: var(--text-dark); font-style: italic; }
+        .review-date { font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem; text-align: right; }
+    </style>
+</head>
+<body class="inner-page">
+
+    <header>
+        <div class="top-bar">
+            <p>Free Service Checkup on First Booking! | Call Us: (999) 123-4567</p>
+        </div>
+        <div class="main-header">
+            <div class="logo">Total<span>Fix</span></div>
+            <div class="header-search">
+                <input type="text" id="navSearchInput" placeholder="Search for services...">
+                <button onclick="navSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-actions">
+                <div class="auth-buttons">
+                    <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+                    <button class="btn-signup" onclick="window.location.href='signup.html'">Sign Up</button>
+                </div>
+            </div>
+        </div>
+        <div class="nav-menu-bar">
+            <div class="nav-menu-container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="services.html">Services <i class="fas fa-chevron-down" style="font-size: 0.8em; margin-left: 4px;"></i></a>
+                        <div class="dropdown-content">
+                            <a href="services.html?q=Plumbing">Plumbing</a>
+                            <a href="services.html?q=Electrical">Electrical</a>
+                            <a href="services.html?q=Painting">Painting</a>
+                            <a href="services.html?q=Carpentry">Carpentry</a>
+                            <a href="services.html?q=Cleaning">Cleaning</a>
+                            <a href="services.html?q=HVAC">HVAC</a>
+                        </div>
+                    </li>
+                    <li><a href="reviews.html" style="color: var(--accent-color);">Reviews</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <section id="reviews">
+        <div class="section-title"><h2>Customer Reviews</h2><div class="line"></div></div>
+        
+        <div class="reviews-container">
+            <!-- Review Form -->
+            <div class="review-form-card animate-on-scroll">
+                <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Share Your Experience</h3>
+                <form id="reviewForm" class="contact-form">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <input type="text" id="reviewerName" placeholder="Your Name" required>
+                        <select id="serviceType" style="width: 100%; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 5px; outline: none; background: white;" required>
+                            <option value="" disabled selected>Select Service</option>
+                            <option value="Plumbing">Plumbing</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Painting">Painting</option>
+                            <option value="Carpentry">Carpentry</option>
+                            <option value="Cleaning">Cleaning</option>
+                            <option value="HVAC">HVAC</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin: 1rem 0;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Rating:</label>
+                        <div class="star-rating">
+                            <input type="radio" id="star5" name="rating" value="5" required><label for="star5"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star4" name="rating" value="4"><label for="star4"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star3" name="rating" value="3"><label for="star3"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star2" name="rating" value="2"><label for="star2"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star1" name="rating" value="1"><label for="star1"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+
+                    <textarea id="reviewText" rows="4" placeholder="Write your review here..." required></textarea>
+                    <button type="submit" class="cta-button" style="width: 100%; border: none; cursor: pointer;">Submit Review</button>
+                </form>
+            </div>
+
+            <!-- Reviews List -->
+            <div class="reviews-list" id="reviewsList">
+                <div class="review-item animate-on-scroll">
+                    <div class="review-header">
+                        <span class="reviewer-name">Sarah Jenkins</span>
+                        <span class="review-service">Plumbing</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Total Fix saved the day! My pipe burst at 2 AM and they were there within an hour. Professional and clean work."</p>
+                    <div class="review-date">Oct 15, 2023</div>
+                </div>
+
+                <div class="review-item animate-on-scroll">
+                    <div class="review-header">
+                        <span class="reviewer-name">Mark Wilson</span>
+                        <span class="review-service">Painting</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p class="review-text">"I hired them for a full house painting job. The team was efficient, polite, and the finish is absolutely perfect."</p>
+                    <div class="review-date">Sep 28, 2023</div>
+                </div>
+
+                <div class="review-item animate-on-scroll">
+                    <div class="review-header">
+                        <span class="reviewer-name">Emily Clark</span>
+                        <span class="review-service">Electrical</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Transparent pricing and no hidden fees. It's refreshing to deal with a trade company that is this honest."</p>
+                    <div class="review-date">Sep 10, 2023</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Total Fix Home Services. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Handle Form Submission
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('reviewerName').value;
+            const service = document.getElementById('serviceType').value;
+            const text = document.getElementById('reviewText').value;
+            const rating = document.querySelector('input[name="rating"]:checked').value;
+            const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+            // Create Star HTML
+            let starsHtml = '';
+            for(let i=1; i<=5; i++) {
+                starsHtml += i <= rating ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+            }
+
+            const newReviewHTML = `
+                <div class="review-item animate-on-scroll is-visible" style="border-left-color: var(--primary-color);">
+                    <div class="review-header">
+                        <span class="reviewer-name">${name}</span>
+                        <span class="review-service">${service}</span>
+                    </div>
+                    <div class="review-stars">${starsHtml}</div>
+                    <p class="review-text">"${text}"</p>
+                    <div class="review-date">${date}</div>
+                </div>
+            `;
+
+            const list = document.getElementById('reviewsList');
+            list.insertAdjacentHTML('afterbegin', newReviewHTML);
+            
+            // Reset form
+            this.reset();
+            alert('Thank you for your review!');
+        });
+
+        // Nav Search
+        function navSearch() {
+            const query = document.getElementById('navSearchInput').value;
+            if(query) window.location.href = `services.html?q=${encodeURIComponent(query)}`;
+        }
+        document.getElementById('navSearchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') navSearch();
+        });
+
+        // Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.review-form-card, .review-item, .section-title, .footer-col').forEach(el => {
+            el.classList.add('animate-on-scroll');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

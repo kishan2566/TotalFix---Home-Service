@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Total Fix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+            padding: 2rem;
+        }
+        .login-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+        }
+        .login-card h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        .form-footer {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .form-footer a {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="inner-page">
+
+    <header>
+        <div class="top-bar">
+            <p>Free Service Checkup on First Booking! | Call Us: (999) 123-4567</p>
+        </div>
+        <div class="main-header">
+            <div class="logo">Total<span>Fix</span></div>
+            <div class="header-search">
+                <input type="text" id="navSearchInput" placeholder="Search for services...">
+                <button onclick="navSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-actions">
+                <div class="auth-buttons">
+                    <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+                    <button class="btn-signup" onclick="window.location.href='signup.html'">Sign Up</button>
+                </div>
+            </div>
+        </div>
+        <div class="nav-menu-bar">
+            <div class="nav-menu-container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="services.html">Services <i class="fas fa-chevron-down" style="font-size: 0.8em; margin-left: 4px;"></i></a>
+                        <div class="dropdown-content">
+                            <a href="services.html?q=Plumbing">Plumbing</a>
+                            <a href="services.html?q=Electrical">Electrical</a>
+                            <a href="services.html?q=Painting">Painting</a>
+                            <a href="services.html?q=Carpentry">Carpentry</a>
+                            <a href="services.html?q=Cleaning">Cleaning</a>
+                            <a href="services.html?q=HVAC">HVAC</a>
+                        </div>
+                    </li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <section class="login-wrapper">
+        <div class="login-card">
+            <h2>Welcome Back</h2>
+            <form class="auth-form active" id="page-login-form" style="display: block;">
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit" class="auth-submit">Log In</button>
+            </form>
+            <div class="form-footer">
+                <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem; color: white;">Total<span>Fix</span></div>
+                <p>Your trusted partner for all home repairs and maintenance needs. Professional, reliable, and affordable.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="services.html?q=Plumbing">Plumbing</a></li>
+                    <li><a href="services.html?q=Electrical">Electrical</a></li>
+                    <li><a href="services.html?q=Painting">Painting</a></li>
+                    <li><a href="services.html?q=Cleaning">Cleaning</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt" style="margin-right:10px; color:var(--accent-color)"></i> 123 Nest Complex, Rajkot</li>
+                    <li><i class="fas fa-phone" style="margin-right:10px; color:var(--accent-color)"></i> (999) 123-4567</li>
+                    <li><i class="fas fa-envelope" style="margin-right:10px; color:var(--accent-color)"></i> support@totalfix.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Total Fix Home Services. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const pageLoginForm = document.getElementById('page-login-form');
+        pageLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = pageLoginForm.querySelector('input[name="email"]').value;
+            const password = pageLoginForm.querySelector('input[name="password"]').value;
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                alert(data.message);
+                if(data.success) window.location.href = 'index.html';
+            } catch (err) { alert('Server Error'); }
+        });
+
+        function navSearch() {
+            const query = document.getElementById('navSearchInput').value;
+            if(query) {
+                window.location.href = `services.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+        document.getElementById('navSearchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') navSearch();
+        });
+
+        // Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.login-card, .footer-col').forEach(el => {
+            el.classList.add('animate-on-scroll');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
